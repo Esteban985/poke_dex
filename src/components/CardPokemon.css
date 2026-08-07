@@ -1,0 +1,29 @@
+.pokemon-types {
+  display: flex;
+  justify-content: center;
+}
+
+.pokemon-type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 197, 0, 0.16), rgba(255, 87, 147, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #122145;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 18px 30px rgba(0, 0, 0, 0.08);
+}
+
+.pokemon-type-badge::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffec84 0%, #ff5f7a 100%);
+  margin-right: 0.7rem;
+}
