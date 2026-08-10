@@ -1,0 +1,36 @@
+.main-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(79, 97, 204, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  color: #2f3a60;
+}
+
+.nav-item-link {
+  color: #4f5e86;
+  font-weight: 600;
+}
+
+.nav-item-link.active {
+  color: #1d2d72;
+  text-decoration: underline;
+}
+
+.nav-item-link:hover {
+  color: #17225a;
+}
+
+@media (max-width: 767px) {
+  .main-navbar {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}

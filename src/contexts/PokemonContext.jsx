@@ -1,28 +1,83 @@
-import { createContext } from "react";
+import { createContext, useEffect, useState } from "react";
 import { apiClient } from "../utils/api";
 
 const PokemonContext = createContext()
 
 const PokemonProvider = ({ children }) => {
 
-    const getPokemons = async () => {
-        const { data } = await apiClient.get('/pokemon')
+    const [pokemons, setPokemons] = useState([])
+    const [pokemonesFilter, setPokemonesFilter] = useState([])
+    const [favoritos, setFavoritos] = useState([])
+    const [paginados, setPaginados] = useState([])
 
-        const pokemones = await Promise.all(data.results.map(async item => {
-            const pokemon = await apiClient.get(item.url)
-            return {
-                name: pokemon.data.name,
-                types: pokemon.data.types.map(item => item.type.name),
-                image: pokemon.data.sprites.other.home.front_default
+    useEffect(() => {
+        const getPoke = async () => {
+            const { data } = await apiClient.get('/pokemon?limit=1025')
+
+            const pokemones = await Promise.all(data.results.map(async (item) => {
+                const pokemon = await apiClient.get(item.url)
+
+                return {
+                    id: pokemon.data.id,
+                    name: pokemon.data.name,
+                    types: pokemon.data.types.map(item => item.type.name),
+                    image: pokemon.data.sprites.other.home.front_default,
+                    isFavorite: false,
+                }
+            }))
+
+            paginate(pokemones)
+            setPokemons(pokemones)
+        }
+
+        const paginate = (pokemones) => {
+            const limit = 20
+            // const offset = 20
+            const paginado = []
+
+            for (let i = 0; i < pokemones.length; i += parseInt(limit)) {
+                paginado.push(pokemones.slice(i, i + parseInt(limit)))
             }
+            setPaginados(paginado)
+            setPokemonesFilter(paginado[0])
+        }
+
+        getPoke()
+    }, [])
+
+    const getDetailPkemon = async (id) => {
+        const pokemon = await apiClient.get(`/pokemon/${id}`)
+
+        return pokemon.data;
+    }
+
+    const addFavorite = (id) => {
+        const pokemon = pokemons.find(item => item.id == id)
+        setPokemons((prev) => prev.map(item => {
+            return item.id == id ? { ...item, isFavorite: true } : item
         }))
 
-        return pokemones;
+        setPokemonesFilter((prev) => prev.map(item => {
+            return item.id == id ? { ...item, isFavorite: true } : item
+        }))
+
+        setFavoritos([...favoritos, {
+            name: pokemon.name,
+            image: pokemon.image,
+            id: pokemon.id,
+            types: pokemon.types,
+        }])
     }
 
     return (
         <PokemonContext.Provider value={{
-            getPokemons,
+            pokemons,
+            pokemonesFilter,
+            getDetailPkemon,
+            addFavorite,
+            favoritos,
+            setPokemonesFilter,
+            paginados,
         }}>
             {children}
         </PokemonContext.Provider>
