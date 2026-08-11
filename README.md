@@ -1,16 +1,44 @@
-# React + Vite
+# 🎮 Pokémon Dex
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Una página web interactiva que te permite explorar, buscar y consultar información detallada sobre distintos Pokémon.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Inicio | Lista / Búsqueda |
+| :---: | :---: |
+| ![Inicio](./public/Captura%20desde%202026-08-11%2010-19-41.png) | ![Catalogo](./public/Captura%20desde%202026-08-11%2010-21-02.png) |
 
-## React Compiler
+| Detalle de Pokémon | Favoritos / Estadísticas |
+| :---: | :---: |
+| ![Detalle](./public/Captura%20desde%202026-08-11%2010-21-25.png) | ![Favoritos](./public/Captura%20desde%202026-08-11%2010-21-48.png) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Características Principal
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🔍 **Búsqueda en tiempo real:** Encuentra Pokémon por nombre o ID.
+- 📊 **Estadísticas detalladas:** Información completa de puntos de vida, ataque, defensa y habilidades.
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+- **Frontend:** React, JavaScript, HTML5 y CSS3
+- **Estilos y componentes:** React-Bootstrap
+- **API:** [PokeAPI](https://pokeapi.co/)
+
+---
+
+## 💻 Instalación y Configuración Local
+
+Sigue estos pasos para ejecutar el proyecto localmente:
+
+1. **Clona el repositorio:**
+   ```bash
+   git clone [https://github.com/Esteban985/poke_dex.git]
+2. **Instalar dependencias:**
+    npm install
+3. **Ejecutar Proyecto:**
+    npm run dev
+4. **Ver en el navegador:**
+    pegar esta url [http://localhost:5173]
