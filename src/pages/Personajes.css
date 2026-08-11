@@ -119,6 +119,119 @@
   padding: 1rem 0 3rem;
 }
 
+.content-area {
+  position: relative;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: rgba(8, 17, 42, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 2rem;
+}
+
+.loading-card {
+  color: #ffffff;
+  max-width: 320px;
+}
+
+.pokeball-loader {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 50%, #ef5350 50%);
+  border: 8px solid #202840;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.25);
+  position: relative;
+  animation: pokeball-spin 1.5s ease infinite;
+}
+
+.pokeball-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 12px #202840;
+}
+
+.pokeball-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 8px solid #202840;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.22);
+}
+
+@keyframes pokeball-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.loading-subtitle {
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 0.5rem;
+  line-height: 1.6;
+}
+
+.pagination-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0.5rem 0;
+}
+
+.pagination-button {
+  min-width: 11rem;
+}
+
+.pagination-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pagination-info strong {
+  color: #ffeb3b;
+}
+
+button:disabled,
+button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .pokemon-card-col {
   display: flex;
 }
@@ -205,5 +318,15 @@
 
   .pokemon-grid {
     padding-top: 0.5rem;
+  }
+
+  .pagination-panel {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pagination-info {
+    width: 100%;
+    justify-content: center;
   }
 }

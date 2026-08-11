@@ -9,10 +9,12 @@ const PokemonProvider = ({ children }) => {
     const [pokemonesFilter, setPokemonesFilter] = useState([])
     const [favoritos, setFavoritos] = useState([])
     const [paginados, setPaginados] = useState([])
+    const [page, setPage] = useState(0)
 
     useEffect(() => {
         const getPoke = async () => {
-            const { data } = await apiClient.get('/pokemon?limit=1025')
+            // const { data } = await apiClient.get('/pokemon?limit=1025')
+            const { data } = await apiClient.get(`/pokemon?limit=20&offset=${page * 20}`)
 
             const pokemones = await Promise.all(data.results.map(async (item) => {
                 const pokemon = await apiClient.get(item.url)
@@ -22,28 +24,29 @@ const PokemonProvider = ({ children }) => {
                     name: pokemon.data.name,
                     types: pokemon.data.types.map(item => item.type.name),
                     image: pokemon.data.sprites.other.home.front_default,
-                    isFavorite: false,
+                    isFavorite: favoritos.some(poke => poke.id == pokemon.data.id),
                 }
             }))
 
-            paginate(pokemones)
+            // paginate(pokemones)
             setPokemons(pokemones)
+            setPokemonesFilter(pokemones)
         }
 
-        const paginate = (pokemones) => {
-            const limit = 20
-            // const offset = 20
-            const paginado = []
+        // const paginate = (pokemones) => {
+        //     const limit = 20
+        //     // const offset = 20
+        //     const paginado = []
 
-            for (let i = 0; i < pokemones.length; i += parseInt(limit)) {
-                paginado.push(pokemones.slice(i, i + parseInt(limit)))
-            }
-            setPaginados(paginado)
-            setPokemonesFilter(paginado[0])
-        }
+        //     for (let i = 0; i < pokemones.length; i += parseInt(limit)) {
+        //         paginado.push(pokemones.slice(i, i + parseInt(limit)))
+        //     }
+        //     setPaginados(paginado)
+        //     setPokemonesFilter(paginado[0])
+        // }
 
         getPoke()
-    }, [])
+    }, [page])
 
     const getDetailPkemon = async (id) => {
         const pokemon = await apiClient.get(`/pokemon/${id}`)
@@ -53,20 +56,23 @@ const PokemonProvider = ({ children }) => {
 
     const addFavorite = (id) => {
         const pokemon = pokemons.find(item => item.id == id)
-        setPokemons((prev) => prev.map(item => {
-            return item.id == id ? { ...item, isFavorite: true } : item
-        }))
+        if (!favoritos.some(item => item.id == pokemon.id)) {
 
-        setPokemonesFilter((prev) => prev.map(item => {
-            return item.id == id ? { ...item, isFavorite: true } : item
-        }))
+            setPokemons((prev) => prev.map(item => {
+                return item.id == id ? { ...item, isFavorite: true } : item
+            }))
 
-        setFavoritos([...favoritos, {
-            name: pokemon.name,
-            image: pokemon.image,
-            id: pokemon.id,
-            types: pokemon.types,
-        }])
+            setPokemonesFilter((prev) => prev.map(item => {
+                return item.id == id ? { ...item, isFavorite: true } : item
+            }))
+
+            setFavoritos([...favoritos, {
+                name: pokemon.name,
+                image: pokemon.image,
+                id: pokemon.id,
+                types: pokemon.types,
+            }])
+        }
     }
 
     return (
@@ -78,6 +84,8 @@ const PokemonProvider = ({ children }) => {
             favoritos,
             setPokemonesFilter,
             paginados,
+            page,
+            setPage,
         }}>
             {children}
         </PokemonContext.Provider>
